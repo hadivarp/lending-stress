@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 data/*.db
 !data/frozen_model.json
+!data/results.json
 raw/*.json.gz

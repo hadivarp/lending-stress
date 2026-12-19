@@ -1,0 +1,919 @@
+{
+  "april_2026": {
+    "pool_id": "e880e828-ca59-4ec6-8d4f-27182a4dc23d",
+    "series": [
+      {
+        "date": "2026-04-10",
+        "total_borrow_usd": 5947160828.0,
+        "total_supply_usd": 6661026705.0,
+        "utilization": 0.8928294527832853
+      },
+      {
+        "date": "2026-04-11",
+        "total_borrow_usd": 6095471468.0,
+        "total_supply_usd": 6797808709.0,
+        "utilization": 0.8966818174700715
+      },
+      {
+        "date": "2026-04-12",
+        "total_borrow_usd": 5824667213.0,
+        "total_supply_usd": 6508865056.0,
+        "utilization": 0.8948821588535941
+      },
+      {
+        "date": "2026-04-13",
+        "total_borrow_usd": 6233297952.0,
+        "total_supply_usd": 6959021966.0,
+        "utilization": 0.895714653934748
+      },
+      {
+        "date": "2026-04-14",
+        "total_borrow_usd": 6165737195.0,
+        "total_supply_usd": 6825129352.0,
+        "utilization": 0.9033875956055287
+      },
+      {
+        "date": "2026-04-15",
+        "total_borrow_usd": 6293293645.0,
+        "total_supply_usd": 7042925076.0,
+        "utilization": 0.8935624867635608
+      },
+      {
+        "date": "2026-04-16",
+        "total_borrow_usd": 6252492386.0,
+        "total_supply_usd": 7035040372.0,
+        "utilization": 0.8887642508613596
+      },
+      {
+        "date": "2026-04-17",
+        "total_borrow_usd": 6503961593.0,
+        "total_supply_usd": 7338414062.0,
+        "utilization": 0.8862898084041091
+      },
+      {
+        "date": "2026-04-18",
+        "total_borrow_usd": 6347392718.0,
+        "total_supply_usd": 6347394331.0,
+        "utilization": 0.999999745879976
+      },
+      {
+        "date": "2026-04-22",
+        "total_borrow_usd": 5623723993.0,
+        "total_supply_usd": 5623725012.0,
+        "utilization": 0.9999998188033736
+      },
+      {
+        "date": "2026-04-23",
+        "total_borrow_usd": 5333993028.0,
+        "total_supply_usd": 5333993056.0,
+        "utilization": 0.9999999947506494
+      },
+      {
+        "date": "2026-04-24",
+        "total_borrow_usd": 5169767592.0,
+        "total_supply_usd": 5169767626.0,
+        "utilization": 0.999999993423302
+      },
+      {
+        "date": "2026-04-25",
+        "total_borrow_usd": 5112319191.0,
+        "total_supply_usd": 5112319246.0,
+        "utilization": 0.9999999892416734
+      },
+      {
+        "date": "2026-04-26",
+        "total_borrow_usd": 5175703807.0,
+        "total_supply_usd": 5175704073.0,
+        "utilization": 0.9999999486060261
+      },
+      {
+        "date": "2026-04-27",
+        "total_borrow_usd": 5016268180.0,
+        "total_supply_usd": 5016268201.0,
+        "utilization": 0.999999995813621
+      },
+      {
+        "date": "2026-04-28",
+        "total_borrow_usd": 4948732876.0,
+        "total_supply_usd": 4958665559.0,
+        "utilization": 0.9979969040295585
+      },
+      {
+        "date": "2026-04-29",
+        "total_borrow_usd": 4766244103.0,
+        "total_supply_usd": 4766250506.0,
+        "utilization": 0.9999986565959988
+      },
+      {
+        "date": "2026-04-30",
+        "total_borrow_usd": 4689288825.0,
+        "total_supply_usd": 4727767519.0,
+        "utilization": 0.9918611281444442
+      },
+      {
+        "date": "2026-05-01",
+        "total_borrow_usd": 4711117302.0,
+        "total_supply_usd": 4797774999.0,
+        "utilization": 0.9819379406041213
+      },
+      {
+        "date": "2026-05-02",
+        "total_borrow_usd": 4780403363.0,
+        "total_supply_usd": 4879923557.0,
+        "utilization": 0.979606198163239
+      },
+      {
+        "date": "2026-05-03",
+        "total_borrow_usd": 4763227541.0,
+        "total_supply_usd": 4839837585.0,
+        "utilization": 0.9841709473397546
+      },
+      {
+        "date": "2026-05-04",
+        "total_borrow_usd": 4774788230.0,
+        "total_supply_usd": 4848211957.0,
+        "utilization": 0.9848555039154201
+      },
+      {
+        "date": "2026-05-05",
+        "total_borrow_usd": 4746712707.0,
+        "total_supply_usd": 4798914009.0,
+        "utilization": 0.9891222676834591
+      }
+    ],
+    "source": "https://yields.llama.fi/chartLendBorrow/e880e828-ca59-4ec6-8d4f-27182a4dc23d"
+  },
+  "counts": {
+    "date_max": "2026-12-19",
+    "date_min": "2022-07-06",
+    "fetches": 190,
+    "pool_days": 128049,
+    "pools": 189
+  },
+  "horizon": 3,
+  "label_spec": {
+    "min_excess_over_own_normal": 0.1,
+    "min_prior_days": 90,
+    "normal_lookback_days": 90,
+    "point_in_time_min_supply_usd": 50000000,
+    "stress_utilization": 0.98,
+    "structurally_tight_median": 0.95
+  },
+  "label_version": "70e75a42dff7",
+  "model_sha": "a7f6f36c00394277",
+  "model_weights": {
+    "d_util_3d": -0.4460062483230413,
+    "excess_over_normal": 0.3546148815564359,
+    "supply_chg_7d": 0.23739292339497506,
+    "util": 2.8234577385055344
+  },
+  "periods": {
+    "holdout": {
+      "budgets": {
+        "1000": {
+          "B0": {
+            "caught": 5,
+            "cluster_recall": [
+              0.3076923076923077,
+              0.1268049716161809,
+              0.5763111218666236
+            ],
+            "clusters": 13,
+            "clusters_caught": 4,
+            "grind": [
+              3,
+              14
+            ],
+            "lead_counts": {
+              "2": 1,
+              "3": 4
+            },
+            "lead_median": 3,
+            "missed": 19,
+            "recall": [
+              0.20833333333333334,
+              0.09244689104788087,
+              0.4047084448523548
+            ],
+            "shock": [
+              2,
+              10
+            ]
+          },
+          "B1": {
+            "caught": 10,
+            "cluster_recall": [
+              0.5384615384615384,
+              0.2914343243183205,
+              0.7679424569851186
+            ],
+            "clusters": 13,
+            "clusters_caught": 7,
+            "grind": [
+              9,
+              14
+            ],
+            "lead_counts": {
+              "1": 3,
+              "2": 1,
+              "3": 6
+            },
+            "lead_median": 3,
+            "missed": 14,
+            "recall": [
+              0.4166666666666667,
+              0.24467347246538232,
+              0.6116566235061137
+            ],
+            "shock": [
+              1,
+              10
+            ]
+          },
+          "B2": {
+            "caught": 10,
+            "cluster_recall": [
+              0.5384615384615384,
+              0.2914343243183205,
+              0.7679424569851186
+            ],
+            "clusters": 13,
+            "clusters_caught": 7,
+            "grind": [
+              7,
+              14
+            ],
+            "lead_counts": {
+              "1": 2,
+              "2": 1,
+              "3": 7
+            },
+            "lead_median": 3,
+            "missed": 14,
+            "recall": [
+              0.4166666666666667,
+              0.24467347246538232,
+              0.6116566235061137
+            ],
+            "shock": [
+              3,
+              10
+            ]
+          },
+          "C1": {
+            "caught": 11,
+            "cluster_recall": [
+              0.6153846153846154,
+              0.3552248097226855,
+              0.8229055341876319
+            ],
+            "clusters": 13,
+            "clusters_caught": 8,
+            "grind": [
+              7,
+              14
+            ],
+            "lead_counts": {
+              "1": 2,
+              "2": 3,
+              "3": 6
+            },
+            "lead_median": 3,
+            "missed": 13,
+            "recall": [
+              0.4583333333333333,
+              0.27891058351681425,
+              0.6492544644689338
+            ],
+            "shock": [
+              4,
+              10
+            ]
+          }
+        },
+        "250": {
+          "B0": {
+            "caught": 5,
+            "cluster_recall": [
+              0.3076923076923077,
+              0.1268049716161809,
+              0.5763111218666236
+            ],
+            "clusters": 13,
+            "clusters_caught": 4,
+            "grind": [
+              3,
+              14
+            ],
+            "lead_counts": {
+              "2": 1,
+              "3": 4
+            },
+            "lead_median": 3,
+            "missed": 19,
+            "recall": [
+              0.20833333333333334,
+              0.09244689104788087,
+              0.4047084448523548
+            ],
+            "shock": [
+              2,
+              10
+            ]
+          },
+          "B1": {
+            "caught": 3,
+            "cluster_recall": [
+              0.15384615384615385,
+              0.04325726318273798,
+              0.4223517050863101
+            ],
+            "clusters": 13,
+            "clusters_caught": 2,
+            "grind": [
+              3,
+              14
+            ],
+            "lead_counts": {
+              "1": 1,
+              "3": 2
+            },
+            "lead_median": 3,
+            "missed": 21,
+            "recall": [
+              0.125,
+              0.04344255039315581,
+              0.3100428814785757
+            ],
+            "shock": [
+              0,
+              10
+            ]
+          },
+          "B2": {
+            "caught": 7,
+            "cluster_recall": [
+              0.3076923076923077,
+              0.1268049716161809,
+              0.5763111218666236
+            ],
+            "clusters": 13,
+            "clusters_caught": 4,
+            "grind": [
+              5,
+              14
+            ],
+            "lead_counts": {
+              "1": 2,
+              "3": 5
+            },
+            "lead_median": 3,
+            "missed": 17,
+            "recall": [
+              0.2916666666666667,
+              0.14914460334164276,
+              0.4916806365870971
+            ],
+            "shock": [
+              2,
+              10
+            ]
+          },
+          "C1": {
+            "caught": 7,
+            "cluster_recall": [
+              0.46153846153846156,
+              0.2320575430148814,
+              0.7085656756816796
+            ],
+            "clusters": 13,
+            "clusters_caught": 6,
+            "grind": [
+              5,
+              14
+            ],
+            "lead_counts": {
+              "1": 2,
+              "3": 5
+            },
+            "lead_median": 3,
+            "missed": 17,
+            "recall": [
+              0.2916666666666667,
+              0.14914460334164276,
+              0.4916806365870971
+            ],
+            "shock": [
+              2,
+              10
+            ]
+          }
+        },
+        "3000": {
+          "B0": {
+            "caught": 8,
+            "cluster_recall": [
+              0.5384615384615384,
+              0.2914343243183205,
+              0.7679424569851186
+            ],
+            "clusters": 13,
+            "clusters_caught": 7,
+            "grind": [
+              6,
+              14
+            ],
+            "lead_counts": {
+              "2": 1,
+              "3": 7
+            },
+            "lead_median": 3,
+            "missed": 16,
+            "recall": [
+              0.3333333333333333,
+              0.17971978688379642,
+              0.5329404050591954
+            ],
+            "shock": [
+              2,
+              10
+            ]
+          },
+          "B1": {
+            "caught": 13,
+            "cluster_recall": [
+              0.6153846153846154,
+              0.3552248097226855,
+              0.8229055341876319
+            ],
+            "clusters": 13,
+            "clusters_caught": 8,
+            "grind": [
+              11,
+              14
+            ],
+            "lead_counts": {
+              "1": 2,
+              "2": 2,
+              "3": 9
+            },
+            "lead_median": 3,
+            "missed": 11,
+            "recall": [
+              0.5416666666666666,
+              0.3507455355310663,
+              0.7210894164831858
+            ],
+            "shock": [
+              2,
+              10
+            ]
+          },
+          "B2": {
+            "caught": 18,
+            "cluster_recall": [
+              0.6923076923076923,
+              0.4236888781333764,
+              0.8731950283838191
+            ],
+            "clusters": 13,
+            "clusters_caught": 9,
+            "grind": [
+              11,
+              14
+            ],
+            "lead_counts": {
+              "1": 4,
+              "2": 2,
+              "3": 12
+            },
+            "lead_median": 3,
+            "missed": 6,
+            "recall": [
+              0.75,
+              0.5510017468789357,
+              0.8800079652065766
+            ],
+            "shock": [
+              7,
+              10
+            ]
+          },
+          "C1": {
+            "caught": 15,
+            "cluster_recall": [
+              0.6923076923076923,
+              0.4236888781333764,
+              0.8731950283838191
+            ],
+            "clusters": 13,
+            "clusters_caught": 9,
+            "grind": [
+              10,
+              14
+            ],
+            "lead_counts": {
+              "1": 3,
+              "2": 3,
+              "3": 9
+            },
+            "lead_median": 3,
+            "missed": 9,
+            "recall": [
+              0.625,
+              0.42709619037907065,
+              0.7884086656636855
+            ],
+            "shock": [
+              5,
+              10
+            ]
+          }
+        }
+      },
+      "clusters": 13,
+      "grind": 15,
+      "onsets": 26,
+      "scoreable_days": 34612,
+      "shock": 11
+    },
+    "train": {
+      "budgets": {
+        "1000": {
+          "B0": {
+            "caught": 5,
+            "cluster_recall": [
+              0.3076923076923077,
+              0.1268049716161809,
+              0.5763111218666236
+            ],
+            "clusters": 13,
+            "clusters_caught": 4,
+            "grind": [
+              4,
+              11
+            ],
+            "lead_counts": {
+              "3": 5
+            },
+            "lead_median": 3,
+            "missed": 10,
+            "recall": [
+              0.3333333333333333,
+              0.15176100694691233,
+              0.5828687484878702
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          },
+          "B1": {
+            "caught": 11,
+            "cluster_recall": [
+              0.6153846153846154,
+              0.3552248097226855,
+              0.8229055341876319
+            ],
+            "clusters": 13,
+            "clusters_caught": 8,
+            "grind": [
+              10,
+              11
+            ],
+            "lead_counts": {
+              "1": 2,
+              "2": 4,
+              "3": 5
+            },
+            "lead_median": 2,
+            "missed": 4,
+            "recall": [
+              0.7333333333333333,
+              0.4804911034231324,
+              0.8910272389681718
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          },
+          "B2": {
+            "caught": 5,
+            "cluster_recall": [
+              0.3076923076923077,
+              0.1268049716161809,
+              0.5763111218666236
+            ],
+            "clusters": 13,
+            "clusters_caught": 4,
+            "grind": [
+              4,
+              11
+            ],
+            "lead_counts": {
+              "1": 1,
+              "2": 1,
+              "3": 3
+            },
+            "lead_median": 3,
+            "missed": 10,
+            "recall": [
+              0.3333333333333333,
+              0.15176100694691233,
+              0.5828687484878702
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          },
+          "C1": {
+            "caught": 11,
+            "cluster_recall": [
+              0.6923076923076923,
+              0.4236888781333764,
+              0.8731950283838191
+            ],
+            "clusters": 13,
+            "clusters_caught": 9,
+            "grind": [
+              10,
+              11
+            ],
+            "lead_counts": {
+              "1": 2,
+              "2": 4,
+              "3": 5
+            },
+            "lead_median": 2,
+            "missed": 4,
+            "recall": [
+              0.7333333333333333,
+              0.4804911034231324,
+              0.8910272389681718
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          }
+        },
+        "250": {
+          "B0": {
+            "caught": 4,
+            "cluster_recall": [
+              0.23076923076923078,
+              0.08179379092465713,
+              0.5025687399512693
+            ],
+            "clusters": 13,
+            "clusters_caught": 3,
+            "grind": [
+              3,
+              11
+            ],
+            "lead_counts": {
+              "3": 4
+            },
+            "lead_median": 3,
+            "missed": 11,
+            "recall": [
+              0.26666666666666666,
+              0.10897276103182807,
+              0.5195088965768675
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          },
+          "B1": {
+            "caught": 8,
+            "cluster_recall": [
+              0.46153846153846156,
+              0.2320575430148814,
+              0.7085656756816796
+            ],
+            "clusters": 13,
+            "clusters_caught": 6,
+            "grind": [
+              8,
+              11
+            ],
+            "lead_counts": {
+              "1": 1,
+              "2": 2,
+              "3": 5
+            },
+            "lead_median": 3,
+            "missed": 7,
+            "recall": [
+              0.5333333333333333,
+              0.3011663015105079,
+              0.7519077474025355
+            ],
+            "shock": [
+              0,
+              4
+            ]
+          },
+          "B2": {
+            "caught": 4,
+            "cluster_recall": [
+              0.23076923076923078,
+              0.08179379092465713,
+              0.5025687399512693
+            ],
+            "clusters": 13,
+            "clusters_caught": 3,
+            "grind": [
+              4,
+              11
+            ],
+            "lead_counts": {
+              "2": 1,
+              "3": 3
+            },
+            "lead_median": 3,
+            "missed": 11,
+            "recall": [
+              0.26666666666666666,
+              0.10897276103182807,
+              0.5195088965768675
+            ],
+            "shock": [
+              0,
+              4
+            ]
+          },
+          "C1": {
+            "caught": 7,
+            "cluster_recall": [
+              0.38461538461538464,
+              0.17709446581236815,
+              0.6447751902773147
+            ],
+            "clusters": 13,
+            "clusters_caught": 5,
+            "grind": [
+              6,
+              11
+            ],
+            "lead_counts": {
+              "1": 1,
+              "2": 1,
+              "3": 5
+            },
+            "lead_median": 3,
+            "missed": 8,
+            "recall": [
+              0.4666666666666667,
+              0.24809225259746442,
+              0.6988336984894921
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          }
+        },
+        "3000": {
+          "B0": {
+            "caught": 6,
+            "cluster_recall": [
+              0.38461538461538464,
+              0.17709446581236815,
+              0.6447751902773147
+            ],
+            "clusters": 13,
+            "clusters_caught": 5,
+            "grind": [
+              5,
+              11
+            ],
+            "lead_counts": {
+              "3": 6
+            },
+            "lead_median": 3,
+            "missed": 9,
+            "recall": [
+              0.4,
+              0.1982422808259466,
+              0.642535572434923
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          },
+          "B1": {
+            "caught": 12,
+            "cluster_recall": [
+              0.6923076923076923,
+              0.4236888781333764,
+              0.8731950283838191
+            ],
+            "clusters": 13,
+            "clusters_caught": 9,
+            "grind": [
+              11,
+              11
+            ],
+            "lead_counts": {
+              "1": 1,
+              "2": 5,
+              "3": 6
+            },
+            "lead_median": 3,
+            "missed": 3,
+            "recall": [
+              0.8,
+              0.5481406466534955,
+              0.9295257935638959
+            ],
+            "shock": [
+              1,
+              4
+            ]
+          },
+          "B2": {
+            "caught": 11,
+            "cluster_recall": [
+              0.6923076923076923,
+              0.4236888781333764,
+              0.8731950283838191
+            ],
+            "clusters": 13,
+            "clusters_caught": 9,
+            "grind": [
+              9,
+              11
+            ],
+            "lead_counts": {
+              "1": 2,
+              "2": 4,
+              "3": 5
+            },
+            "lead_median": 2,
+            "missed": 4,
+            "recall": [
+              0.7333333333333333,
+              0.4804911034231324,
+              0.8910272389681718
+            ],
+            "shock": [
+              2,
+              4
+            ]
+          },
+          "C1": {
+            "caught": 12,
+            "cluster_recall": [
+              0.7692307692307693,
+              0.49743126004873084,
+              0.918206209075343
+            ],
+            "clusters": 13,
+            "clusters_caught": 10,
+            "grind": [
+              10,
+              11
+            ],
+            "lead_counts": {
+              "1": 1,
+              "2": 3,
+              "3": 8
+            },
+            "lead_median": 3,
+            "missed": 3,
+            "recall": [
+              0.8,
+              0.5481406466534955,
+              0.9295257935638959
+            ],
+            "shock": [
+              2,
+              4
+            ]
+          }
+        }
+      },
+      "clusters": 13,
+      "grind": 12,
+      "onsets": 16,
+      "scoreable_days": 48875,
+      "shock": 4
+    }
+  },
+  "sources": {
+    "aave_api": "https://api.v3.aave.com/graphql",
+    "aave_deficit": "https://governance.aave.com/t/direct-to-aip-closing-the-weth-deficit-on-aave-v3-ethereum-core/26798",
+    "aave_incident": "https://governance.aave.com/t/rseth-incident-2026-04-18/24481",
+    "aave_report": "https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580",
+    "hacks": "https://api.llama.fi/hacks",
+    "history": "https://yields.llama.fi/chartLendBorrow/{pool_id}",
+    "pools": "https://yields.llama.fi/poolsBorrow"
+  },
+  "train_end": "2025-12-31"
+}
