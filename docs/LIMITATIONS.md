@@ -62,3 +62,23 @@ play no part in classification.
 Catching events at these horizons costs roughly 250 flagged pool-days per event
 caught. This is a watchlist that narrows attention, not an alarm that can be
 acted on directly. Any presentation implying otherwise would be dishonest.
+
+## 11. The contagion feature was hypothesised from the holdout
+"How many sibling pools on the same protocol and chain entered stress in the
+last two days" is a sensible idea, and it is point-in-time safe to compute. But
+the reason anyone thought of it is April 2026, where Aave WETH broke first and
+USDC/USDT followed a day later — and April 2026 is in the holdout.
+
+On training data it is worthless: contagion was 0 on every one of the three days
+before 15 of the 16 training onsets, and as a standalone rule it caught 0 of 4
+shocks. It is therefore excluded from the frozen model.
+
+It will be reported on the holdout as an exploratory note, clearly marked. It
+cannot count as validation of anything, because the hypothesis came from the
+data it would be tested on. Stating this is the only honest way to use it.
+
+## 12. The challenger rediscovered the baseline
+Fitted on training data, the logistic regression put a standardised coefficient
+of +2.82 on raw utilization and between -0.45 and +0.36 on everything else. It
+is, to three significant figures, B1 with extra steps. It ties B1 at every flag
+budget tested and beats it nowhere.

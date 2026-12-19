@@ -1,0 +1,43 @@
+{
+  "excluded_features": {
+    "contagion_2d": "Zero signal on training data: contagion was 0 before 15 of 16 training onsets and caught 0 of 4 shocks. Also hypothesised from a holdout event, so a holdout result for it cannot count as validation. Reported as exploratory only."
+  },
+  "fitted_at": "2026-12-19T08:17:52+00:00",
+  "horizon": 3,
+  "model": {
+    "b": -3.0487245510981515,
+    "features": [
+      "util",
+      "excess_over_normal",
+      "d_util_3d",
+      "supply_chg_7d"
+    ],
+    "l2": 1.0,
+    "stats": {
+      "d_util_3d": [
+        -9.611113420193325e-05,
+        0.05229630877660564
+      ],
+      "excess_over_normal": [
+        0.001146617908420482,
+        0.0825176753830147
+      ],
+      "supply_chg_7d": [
+        0.042151399830152245,
+        0.8980117337964938
+      ],
+      "util": [
+        0.3821800248792143,
+        0.35169059539554093
+      ]
+    },
+    "w": [
+      2.8234577385055344,
+      0.3546148815564359,
+      -0.4460062483230413,
+      0.23739292339497506
+    ]
+  },
+  "sha256": "a7f6f36c00394277",
+  "train_end": "2025-12-31"
+}

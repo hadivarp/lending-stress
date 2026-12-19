@@ -127,3 +127,16 @@ def by_kind(rows, examples, predict, horizon, tagged):
                   if r["material_onset"] and kind.get((r["pool_id"], r["date"])) == k]
         out[k] = score_events(subset, examples, predict, horizon)
     return out
+
+
+def score_at_budget(rows, examples, scorer, budget, horizon, clusters=None):
+    """Compare methods at the SAME number of flags.
+
+    Comparing a rule that flags 2,963 pool-days against one that flags 293 is
+    not a comparison. Each method ranks every scoreable day by its own score;
+    the top `budget` days become its flags.
+    """
+    ranked = sorted(examples, key=lambda r: scorer(r), reverse=True)
+    chosen = {(r["pool_id"], r["date"]) for r in ranked[:budget]}
+    return score_events(rows, examples, lambda r: (r["pool_id"], r["date"]) in chosen,
+                        horizon, clusters=clusters)
