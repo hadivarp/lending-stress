@@ -10,7 +10,7 @@ from db import connect
 from evaluate import build_examples, score_at_budget
 from labels import LABEL_SPEC, LABEL_VERSION
 from model import predict_proba
-from run_day3 import load
+from dataset import load
 from split import TRAIN_END, holdout_only, training_only
 from taxonomy import cluster_onsets
 

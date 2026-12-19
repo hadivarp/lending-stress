@@ -1,4 +1,4 @@
-"""Day 4 addenda: the exploratory contagion note and the label-robustness table.
+"""Step 4 addenda: the exploratory contagion note and the label-robustness table.
 
 Both were declared in docs/PREREGISTRATION.md before the holdout was opened.
 """
@@ -11,7 +11,7 @@ from features import build_features
 from incidents import incident_near, load_incidents
 from labels import LABEL_SPEC, build_labels
 from model import predict_proba
-from run_day3 import load
+from dataset import load
 from split import holdout_only
 from stats import fmt, intervals_overlap
 from taxonomy import cluster_onsets, tag_onsets

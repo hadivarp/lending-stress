@@ -1,4 +1,4 @@
-"""Day 2: taxonomy, features, leak check, baselines -- training data only."""
+"""Step 2: taxonomy, point-in-time features, leak check and baselines."""
 from db import connect
 from evaluate import (HORIZONS, build_examples, by_kind, row_fmt, score,
                       score_events)

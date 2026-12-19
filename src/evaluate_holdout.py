@@ -1,4 +1,4 @@
-"""Day 4: the holdout. Run once, against artefacts frozen on day 3.
+"""Step 4: the holdout. Run once, against artefacts frozen in step 3.
 
 The model is LOADED from data/frozen_model.json. It is never refitted here.
 """
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from evaluate import build_examples, score_at_budget
 from model import predict_proba
-from run_day3 import load
+from dataset import load
 from split import TRAIN_END, holdout_only, training_only
 from stats import fmt, intervals_overlap
 from taxonomy import cluster_onsets

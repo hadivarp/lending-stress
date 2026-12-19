@@ -45,7 +45,23 @@ makes this a watchlist rather than an alarm.
 make reproduce
 ```
 
-Python 3.9+, no third-party packages, no API keys, no accounts. The run
-re-downloads 189 pools from the public endpoints below, refits the challenger on
-2022-2025 only, evaluates 2026 against the frozen coefficients, and writes every
-published figure to `data/results.json`.
+Python 3.9+, no third-party packages, no API keys, no accounts.
+
+The steps run in the order the study was built, and that order *is* the method —
+the challenger is written to disk before the holdout is ever read:
+
+| Step | Script | What it does |
+| --- | --- | --- |
+| 1 | `ingest.py` · `report_labels.py` | Download 189 pools, apply the frozen label definition |
+| 2 | `run_baselines.py` | Taxonomy, point-in-time features, leak check, baselines — training data only |
+| 3 | `fit_challenger.py` · `freeze.py` | Fit the challenger, compare at matched budgets, write `data/frozen_model.json` |
+| 4 | `evaluate_holdout.py` · `robustness_checks.py` | Open the holdout once, against the frozen coefficients |
+| — | `export_results.py` | Write every published figure to `data/results.json` |
+
+`docs/PREREGISTRATION.md` is committed in the commit *before* the one that runs
+step 4. That ordering is visible in `git log` and is what makes the sealed-holdout
+claim checkable rather than asserted.
+
+Shared modules: `dataset.py` (assembles the panel), `labels.py` (episode
+definition), `features.py`, `evaluate.py`, `model.py`, `stats.py` (Wilson
+intervals), `split.py` (the train/holdout boundary and its guard).

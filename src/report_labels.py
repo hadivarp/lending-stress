@@ -1,4 +1,4 @@
-"""Day 1 sanity report: what the frozen label definition produces."""
+"""Step 1 sanity report: what the frozen label definition produces."""
 from collections import Counter
 
 from db import connect

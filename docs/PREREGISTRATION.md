@@ -39,3 +39,24 @@ Based on training, C1 is expected to tie B1. The regression placed a
 standardised coefficient of +2.82 on raw utilization and little on anything
 else, so it is close to a re-derivation of the baseline. The honest expected
 headline is that a one-line rule is as good as the model.
+
+---
+
+## Addendum, 19 December 2026 — after the holdout was evaluated
+
+The original text above records the frozen challenger as
+`sha256 a7f6f36c00394277`. That digest was computed over a payload that included
+the fit timestamp, so it changed on every re-run and verified nothing. It has
+been replaced with a digest over the model content alone, which is reproducible:
+
+```
+sha256 4475b65cff232355
+w = [2.8234577385055344, 0.3546148815564359, -0.4460062483230413, 0.23739292339497506]
+```
+
+**The coefficients did not change.** They are byte-identical to the version
+committed before the holdout was opened, and `git show <pre-holdout commit>:data/frozen_model.json`
+shows the same four numbers. Only the way the file is fingerprinted changed.
+
+The original line is left in place rather than edited, so the record of what was
+claimed beforehand stays intact and this correction is visible as a correction.

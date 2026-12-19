@@ -1,31 +1,12 @@
-"""Day 3: fit the challenger on training data and compare at matched budgets."""
-from db import connect
+"""Step 3: fit the challenger on training data and compare at matched budgets."""
+from dataset import load
 from evaluate import build_examples, score_at_budget, score_events
-from features import build_features
-from incidents import incident_near, load_incidents
-from labels import build_labels
 from model import FEATURES, describe, fit, predict_proba
 from split import TRAIN_END, assert_sealed, training_only
 from stats import fmt, intervals_overlap
-from taxonomy import cluster_onsets, tag_onsets
+from taxonomy import cluster_onsets
 
 BUDGETS = (250, 1000, 3000)
-
-
-def load():
-    con = connect()
-    rows = [tuple(r) for r in con.execute(
-        "SELECT pool_id, date, utilization, total_supply_usd FROM pool_days")]
-    rate = {(r["pool_id"], r["date"]): r["apy_base_borrow"] for r in con.execute(
-        "SELECT pool_id, date, apy_base_borrow FROM pool_days")}
-    meta = {r["pool_id"]: dict(r) for r in con.execute(
-        "SELECT pool_id, project, chain, symbol FROM pools")}
-    labelled = build_labels(rows)
-    for r in labelled:
-        r["apy_base_borrow"] = rate.get((r["pool_id"], r["date"]))
-    feats = build_features(labelled, meta=meta)
-    tagged = tag_onsets(labelled, load_incidents(con), meta, incident_near)
-    return feats, tagged, meta
 
 
 def main():

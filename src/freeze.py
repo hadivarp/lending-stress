@@ -1,6 +1,6 @@
 """Write the frozen challenger to disk.
 
-After this runs, day 4 loads coefficients from the file rather than refitting.
+After this runs, step 4 loads coefficients from the file rather than refitting.
 Nothing about the model can change in response to a holdout number, because the
 holdout is only opened once this file exists and is committed.
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from evaluate import build_examples
 from model import fit
-from run_day3 import load
+from dataset import load
 from split import TRAIN_END, assert_sealed, training_only
 
 FROZEN_PATH = Path(__file__).resolve().parent.parent / "data" / "frozen_model.json"
@@ -22,8 +22,7 @@ def main():
     tr = training_only(feats)
     assert_sealed(tr)
     model = fit(build_examples(tr, horizon=3))
-    payload = {
-        "fitted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    content = {
         "train_end": TRAIN_END,
         "horizon": 3,
         "model": model,
@@ -36,8 +35,12 @@ def main():
             )
         },
     }
-    body = json.dumps(payload, indent=2, sort_keys=True)
+    # Hash the model CONTENT only. An earlier version folded the fit timestamp
+    # into the digest, which made it change on every re-run and verify nothing.
+    body = json.dumps(content, indent=2, sort_keys=True)
+    payload = dict(content)
     payload["sha256"] = hashlib.sha256(body.encode()).hexdigest()[:16]
+    payload["fitted_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     FROZEN_PATH.write_text(json.dumps(payload, indent=2, sort_keys=True))
     print(f"frozen -> {FROZEN_PATH}")
     print(f"  sha256 {payload['sha256']}")

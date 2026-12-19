@@ -160,7 +160,7 @@
     "structurally_tight_median": 0.95
   },
   "label_version": "70e75a42dff7",
-  "model_sha": "a7f6f36c00394277",
+  "model_sha": "4475b65cff232355",
   "model_weights": {
     "d_util_3d": -0.4460062483230413,
     "excess_over_normal": 0.3546148815564359,
