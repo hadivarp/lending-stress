@@ -1,0 +1,367 @@
+<title>Utilization Warning Backtest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap">
+<style>
+:root{
+  --ground:#FAFAFC; --panel:#FFFFFF; --faint:#F1F3F8;
+  --ink:#15171D; --muted:#636B7B; --rule:#E2E5EC;
+  --accent:#3D5A80; --ok:#2F7D6A; --warn:#A8700F; --crit:#A33A32;
+  --shadow:0 1px 2px rgba(21,23,29,.05);
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#101217; --panel:#181B22; --faint:#1C2029;
+    --ink:#E7E9EE; --muted:#929AAA; --rule:#272B35;
+    --accent:#8FA9CC; --ok:#5FB89F; --warn:#D7A44E; --crit:#D97069;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#101217; --panel:#181B22; --faint:#1C2029;
+  --ink:#E7E9EE; --muted:#929AAA; --rule:#272B35;
+  --accent:#8FA9CC; --ok:#5FB89F; --warn:#D7A44E; --crit:#D97069;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px; margin:0 auto; padding-inline:24px; padding-block:0 96px}
+.rail{max-width:68ch}
+h1,h2,h3{font-family:var(--display); font-weight:500; text-wrap:balance; margin:0}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem); line-height:1.08; letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem); line-height:1.2; letter-spacing:-.01em}
+h3{font-size:1.1rem; line-height:1.3}
+p{margin:0 0 1em}
+a{color:inherit}
+.eyebrow{
+  font-family:var(--mono); font-size:.7rem; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  margin:0 0 .75rem;
+}
+section{padding-block:clamp(40px,6vw,68px); border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+
+/* masthead */
+.mast{padding-block:clamp(48px,8vw,88px) clamp(32px,5vw,48px)}
+.mast .kicker{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 1.25rem;
+}
+.lede{font-size:clamp(1.05rem,2.1vw,1.2rem); color:var(--muted); margin-top:1.1rem; max-width:62ch}
+.byline{
+  font-family:var(--mono); font-size:.76rem; color:var(--muted);
+  margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:.4rem 1.25rem;
+}
+
+/* the gap */
+.gap{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+  border-radius:3px; overflow:hidden; margin-top:2rem;
+}
+.gap>div{background:var(--panel); padding:1.5rem 1.4rem}
+.gap .n{
+  font-family:var(--mono); font-size:clamp(2rem,5vw,2.9rem); font-weight:500;
+  line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+  display:block; margin-bottom:.5rem;
+}
+.gap .in{color:var(--muted)}
+.gap .out{color:var(--crit)}
+.gap .lab{font-family:var(--mono); font-size:.72rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.15rem}
+.gap .sub{font-size:.85rem; color:var(--muted); line-height:1.45}
+
+/* sourced numbers */
+.s{
+  text-decoration:none; border-bottom:1px dotted var(--accent);
+  color:inherit; white-space:nowrap;
+}
+.s:hover,.s:focus-visible{border-bottom-style:solid; color:var(--accent)}
+a:focus-visible,.s:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+/* tables */
+.tw{overflow-x:auto; margin:1.75rem 0 .75rem; border:1px solid var(--rule); border-radius:3px}
+table{border-collapse:collapse; width:100%; min-width:600px; background:var(--panel); font-size:.875rem}
+caption{text-align:left; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); padding:.9rem 1rem .5rem}
+th,td{padding:.58rem 1rem; text-align:right; border-top:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:var(--mono); font-size:.7rem; font-weight:500; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--muted); border-top:1px solid var(--rule);
+  background:var(--faint);
+}
+tbody td{font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:.84rem}
+tbody td:first-child{font-family:var(--body); font-size:.875rem}
+tr.hi td{background:var(--faint); font-weight:600}
+.ci{color:var(--muted); font-size:.78rem}
+.note{font-size:.84rem; color:var(--muted); margin:.4rem 0 0}
+
+/* chart */
+figure{margin:1.75rem 0 0}
+.chart{
+  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
+  padding:1rem .5rem .5rem; overflow-x:auto;
+}
+.chart svg{display:block; min-width:640px; width:100%; height:auto}
+figcaption{font-size:.84rem; color:var(--muted); margin-top:.7rem; max-width:68ch}
+
+/* callout */
+.callout{
+  border-left:2px solid var(--accent); background:var(--panel);
+  padding:1.1rem 1.3rem; margin:1.75rem 0; border-radius:0 3px 3px 0;
+}
+.callout p:last-child{margin-bottom:0}
+.callout .eyebrow{color:var(--accent)}
+
+/* limitation list */
+.lims{list-style:none; padding:0; margin:1.5rem 0 0; display:grid; gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+.lims li{background:var(--panel); padding:1.05rem 1.3rem}
+.lims b{display:block; font-weight:600; margin-bottom:.15rem}
+.lims span{font-size:.9rem; color:var(--muted)}
+
+/* code */
+pre{
+  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
+  padding:1rem 1.2rem; overflow-x:auto; margin:1.25rem 0;
+  font-family:var(--mono); font-size:.82rem; line-height:1.65;
+}
+code{font-family:var(--mono); font-size:.88em}
+pre .c{color:var(--muted)}
+
+/* source list */
+.srcs{display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule);
+  border-radius:3px; overflow:hidden; margin-top:1.5rem}
+.srcs>div{background:var(--panel); padding:.9rem 1.2rem; display:grid;
+  grid-template-columns:minmax(0,1fr); gap:.15rem}
+.srcs a{font-family:var(--mono); font-size:.78rem; word-break:break-all; color:var(--accent)}
+.srcs span{font-size:.85rem; color:var(--muted)}
+.tag{
+  display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:500;
+  letter-spacing:.07em; text-transform:uppercase; padding:.12rem .45rem;
+  border-radius:2px; border:1px solid currentColor; vertical-align:.08em;
+}
+.tag.ok{color:var(--ok)} .tag.no{color:var(--crit)} .tag.mid{color:var(--warn)}
+footer{border-top:1px solid var(--rule); padding-block:2rem; font-size:.84rem; color:var(--muted)}
+@media (max-width:560px){ .gap>div{padding:1.2rem 1.1rem} }
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker">Out-of-sample test · 189 pools · 2022–2026</p>
+  <h1>A warning rule that worked, until it was tested on a year it hadn't seen</h1>
+  <p class="lede">A simple warning rule caught 80% of lending-pool crises in past data, but only 54% in 2026, and a fitted model did no better.</p>
+  <div class="byline">
+    <span>Public data only · no API keys</span>
+    <span>Holdout opened once, after the method was frozen</span>
+  </div>
+
+  <div class="gap">
+    <div>
+      <span class="lab">Backtest 2022–2025</span>
+      <span class="n in">80.0%</span>
+      <span class="sub">of stress events flagged up to 3 days early<br><span class="ci">95% CI 54.8–93.0 · 15 events</span></span>
+    </div>
+    <div>
+      <span class="lab">Holdout 2026</span>
+      <span class="n out">54.2%</span>
+      <span class="sub">same rule, same settings, unseen year<br><span class="ci">95% CI 35.1–72.1 · 24 events</span></span>
+    </div>
+    <div>
+      <span class="lab">Fitted model</span>
+      <span class="n">Tie</span>
+      <span class="sub">a four-feature regression did not beat the one-line rule under the pre-registered test</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <p class="eyebrow">What is being predicted</p>
+  <div class="rail">
+    <h2>When the pot is empty, you cannot withdraw</h2>
+    <p>A lending pool is a shared pot. People deposit money, other people borrow it. <b>Utilization</b> is the share of the pot currently lent out.</p>
+    <p>At 90% utilization a tenth of the pot is still there, so you can take your deposit back. At 100% it is gone — every deposited dollar is out on loan. Your balance still shows on screen, but there is nothing to withdraw until a borrower repays. That is the event this page tries to predict.</p>
+    <p>The test asks one narrow question: using only data that was public on the day, how often can that be seen coming 3 days ahead?</p>
+  </div>
+
+  <div class="callout">
+    <p class="eyebrow">An episode is defined relative to each pool</p>
+    <p>Some pools sit near the cap by design, so a flat “98% is stress” rule would mislabel their normal week as a crisis. An episode here requires utilization ≥ 98% <em>and</em> at least 10 points above that pool's own median for the previous 90 days — a window that never includes the day being scored, or any day after it.</p>
+    <p class="note">Under the flat 98% rule instead, the same comparison still ends in a tie, in the other direction: the baseline reaches 50.0% and the model 35.3%. Neither ordering survives its confidence interval.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Holdout results · 2026 · three days ahead</p>
+  <h2>Every method degraded, and none of them separated</h2>
+  <div class="rail">
+    <p>All four methods rank every pool-day and flag the top 1,000 — the same alert budget each, so a rule that flags 3,000 days is not credited for volume. <a class="s" href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval">Wilson intervals</a> are shown because 24 events cannot resolve small differences.</p>
+  </div>
+
+  <div class="tw">
+    <table>
+      <caption>Budget 1,000 flagged pool-days (2.9% of all scoreable days)</caption>
+      <thead>
+        <tr><th>Method</th><th>Events caught</th><th>Recall</th><th>95% interval</th><th>Grind</th><th>Shock</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Recent stress in same pool</td><td>5 / 24</td><td>20.8%</td><td class="ci">9.2 – 40.5</td><td>3 / 14</td><td>2 / 10</td></tr>
+        <tr class="hi"><td>Utilization ≥ 90% <span class="tag mid">baseline</span></td><td>10 / 24</td><td>41.7%</td><td class="ci">24.5 – 61.2</td><td>9 / 14</td><td>1 / 10</td></tr>
+        <tr><td>10 points above own normal</td><td>10 / 24</td><td>41.7%</td><td class="ci">24.5 – 61.2</td><td>7 / 14</td><td>3 / 10</td></tr>
+        <tr><td>Fitted regression <span class="tag">challenger</span></td><td>11 / 24</td><td>45.8%</td><td class="ci">27.9 – 64.9</td><td>7 / 14</td><td>4 / 10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Pre-registered rule: the model counts as beating the baseline only if its recall is higher <em>and</em> the intervals do not overlap. It is higher by 4.1 points and the intervals overlap across almost their whole range. The result is a tie, and nothing was adjusted afterwards.</p>
+
+  <div class="callout">
+    <p class="eyebrow">Why no method here should be ranked</p>
+    <p>At a wider budget of 3,000 flagged days, the two simplest rules swap places. “10 points above own normal” was the weaker of the two in the backtest and the stronger in 2026 (75.0%, interval 55.1–88.0, against the baseline's 54.2%, interval 35.1–72.1) — and those intervals overlap too.</p>
+    <p>The useful part is not which rule won. It is that picking the best-looking rule on past data would have picked the one that fell furthest in the year that mattered.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Where the warnings come from</p>
+  <h2>Slow squeezes are visible. Sudden ones are not.</h2>
+  <div class="rail">
+    <p>Each episode is tagged from its own run-up, using nothing but the days before it. A <b>grind</b> had utilization already above 90%, or climbing at least 5 points over three days. A <b>shock</b> jumped to the stress level from a normal one.</p>
+    <p>In the backtest period this split was 12 grinds to 4 shocks. In 2026 it was 15 to 11. That change alone explains most of the 26-point drop: 2026 was a shock-heavy year, and shocks are what nothing catches.</p>
+  </div>
+
+  <div class="tw">
+    <table>
+      <caption>Baseline rule at budget 3,000, by episode type</caption>
+      <thead><tr><th>Period</th><th>Grind caught</th><th>Shock caught</th><th>Overall recall</th></tr></thead>
+      <tbody>
+        <tr><td>Backtest 2022–2025</td><td>11 / 11</td><td>1 / 4</td><td>80.0% <span class="ci">54.8–93.0</span></td></tr>
+        <tr><td>Holdout 2026</td><td>11 / 14</td><td>2 / 10</td><td>54.2% <span class="ci">35.1–72.1</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">A shock is defined as arriving without a run-up. No feature built from a pool's own utilization history can anticipate one, which is a limit of the data rather than of the model.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Case study · 18 April 2026</p>
+  <h2>The day Aave's WETH pool emptied</h2>
+  <div class="rail">
+    <p>At <a class="s" href="https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580">17:35 UTC on 18 April 2026, Ethereum block 24,908,285</a>, an attacker exploited a LayerZero route configured with a single verifier, releasing <a class="s" href="https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580">116,500 rsETH</a> from Kelp's bridge adapter. Aave's Guardian began freezing the affected markets <a class="s" href="https://governance.aave.com/t/rseth-incident-2026-04-18/24481">at 18:52 UTC</a>.</p>
+    <p>The daily record shows what that did to the largest WETH lending pool on Ethereum.</p>
+  </div>
+
+  <figure>
+    <div class="chart">
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Aave v3 Ethereum WETH utilization, 10 April to 5 May 2026. Utilization sits near 89 percent until 17 April, jumps to 100 percent on 18 April, and stays pinned there for two weeks.">
+        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">
+          <text x="46" y="48" text-anchor="end">100%</text>
+          <text x="46" y="81.6" text-anchor="end">98%</text>
+          <text x="46" y="215.7" text-anchor="end">90%</text>
+          <text x="46" y="249.2" text-anchor="end">88%</text>
+        </g>
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="56" y1="44.1" x2="944" y2="44.1"/>
+          <line x1="56" y1="211.7" x2="944" y2="211.7"/>
+          <line x1="56" y1="245.2" x2="944" y2="245.2"/>
+        </g>
+        <line x1="56" y1="77.6" x2="944" y2="77.6" stroke="var(--crit)" stroke-width="1" stroke-dasharray="4 3" opacity=".75"/>
+        <text x="944" y="72" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--crit)">98% — stress threshold</text>
+
+        <rect x="340.2" y="24" width="142" height="238" fill="var(--faint)"/>
+        <text x="411" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)">19–21 Apr</text>
+        <text x="411" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)">no data</text>
+
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+          points="56.0,223.7 91.5,217.3 127.0,220.3 162.6,218.9 198.1,206.0 233.6,222.5 269.1,230.6 304.6,234.7 340.2,44.1"/>
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+          points="482.2,44.1 517.8,44.1 553.3,44.1 588.8,44.1 624.3,44.1 659.8,44.1 695.4,47.5 730.9,44.1 766.4,57.8 801.9,74.4 837.4,78.3 873.0,70.6 908.5,69.5 944.0,62.3"/>
+
+        <circle cx="304.6" cy="234.7" r="3.5" fill="var(--panel)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="298" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)">88.6%</text>
+        <circle cx="340.2" cy="44.1" r="4.5" fill="var(--crit)"/>
+        <text x="352" y="36" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--crit)">100% on 18 Apr</text>
+
+        <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)" text-anchor="middle">
+          <text x="56" y="282">10 Apr</text>
+          <text x="198.1" y="282">14 Apr</text>
+          <text x="340.2" y="282">18 Apr</text>
+          <text x="482.2" y="282">22 Apr</text>
+          <text x="624.3" y="282">26 Apr</text>
+          <text x="766.4" y="282">30 Apr</text>
+          <text x="944" y="282">5 May</text>
+        </g>
+        <line x1="56" y1="262" x2="944" y2="262" stroke="var(--rule)" stroke-width="1"/>
+      </svg>
+    </div>
+    <figcaption>Aave v3 Ethereum WETH pool utilization. Every point is a stored daily observation from <a class="s" href="https://yields.llama.fi/chartLendBorrow/e880e828-ca59-4ec6-8d4f-27182a4dc23d">chartLendBorrow</a>. The shaded band is missing source data, not a flat line — three days are absent from the record, inside the largest episode in the dataset.</figcaption>
+  </figure>
+
+  <div class="rail">
+    <p>The day before, utilization was <a class="s" href="https://yields.llama.fi/chartLendBorrow/e880e828-ca59-4ec6-8d4f-27182a4dc23d">88.6%</a> — ordinary for this pool, which had sat between 88% and 90% all month. There was no run-up to detect. This is the canonical shock, and the warning rule missed it.</p>
+    <p>On what followed, the record is scenario-dependent rather than a single figure. Aave's service providers <a class="s" href="https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580">estimated $123.7M of bad debt under uniform socialisation and $230.1M if losses stayed isolated to L2s</a>, later revising those to $62.4M and $162.5M. The deficit on Aave V3 Core was <a class="s" href="https://governance.aave.com/t/direct-to-aip-closing-the-weth-deficit-on-aave-v3-ethereum-core/26798">subsequently closed by governance</a>. Figures circulated in press coverage at the time are not used here.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">What this cannot do</p>
+  <h2>The limits are the result</h2>
+  <ul class="lims">
+    <li><b>It is a watchlist, not an alarm.</b><span>Catching one event costs roughly 250 flagged pool-days. The output narrows where to look; it is not something to act on directly.</span></li>
+    <li><b>Lead time is capped at 3 days.</b><span>The warning window is three days wide, so a reported lead of “3 days” means at least three, not exactly three. Measuring true lead would change the target.</span></li>
+    <li><b>Sixteen training events, eight pools.</b><span>Nine of the sixteen come from two pools. This is far too small to support a complex model, which is why the challenger has four features and why a tie was the expected outcome.</span></li>
+    <li><b>The events are not independent.</b><span>Twelve of the 2026 events fall in April and share one cause. Intervals that assume independence are too narrow, so results are also reported per cluster, with April counted once.</span></li>
+    <li><b>Dead pools are invisible.</b><span>Pools are discovered from today's list, so any that shut down entirely before today cannot appear. Failures are undercounted and the fix is not available in this data.</span></li>
+    <li><b>The dated-incident test was dropped.</b><span>Tagging episodes by nearby exploits looked promising until measured: an incident over $10M falls within two days of 17.7% of <em>all</em> days. It fires one day in six regardless, so it is recorded as an annotation and given no vote.</span></li>
+  </ul>
+  <p class="note">A longer list, including the 54 pool-days where reported borrowing exceeds reported deposits, is kept in the repository alongside the code.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Reproduce it</p>
+  <h2>One command, no keys, no accounts</h2>
+  <div class="rail">
+    <p>Every figure on this page is written by the pipeline to a results file and read from there, so none of them is transcribed by hand. The sources are public endpoints that need no registration, and there are no third-party Python packages to install.</p>
+  </div>
+<pre><span class="c"># Python 3.9+ and nothing else</span>
+git clone https://github.com/hadivarp/lending-stress
+cd lending-stress
+make reproduce
+
+<span class="c"># ingest    ~2.5 min, 189 pools, 128,049 pool-days</span>
+<span class="c"># freeze    refits the challenger on 2022–2025 only</span>
+<span class="c"># holdout   evaluates 2026 against the frozen coefficients</span>
+<span class="c"># results   writes data/results.json</span></pre>
+  <div class="rail">
+    <p>The frozen challenger is committed before the holdout is opened, as <code>data/frozen_model.json</code> (<code>sha256 a7f6f36c</code>), and the decision rule is written down in <code>docs/PREREGISTRATION.md</code> in the commit before the one that evaluates it. The commit order is checkable in the history.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Sources</p>
+  <h2>Every number above traces to one of these</h2>
+  <div class="srcs">
+    <div><a href="https://yields.llama.fi/poolsBorrow">https://yields.llama.fi/poolsBorrow</a><span>Pool universe — 189 pools above $25M, used to pick what to download</span></div>
+    <div><a href="https://yields.llama.fi/chartLendBorrow/e880e828-ca59-4ec6-8d4f-27182a4dc23d">https://yields.llama.fi/chartLendBorrow/{pool}</a><span>Daily supply, borrow and rate history — 128,049 pool-days from 2022-07-06 to 2026-12-19</span></div>
+    <div><a href="https://api.llama.fi/hacks">https://api.llama.fi/hacks</a><span>Dated incident records — used only to measure that the incident test fires too often to be evidence</span></div>
+    <div><a href="https://api.v3.aave.com/graphql">https://api.v3.aave.com/graphql</a><span>Aave's own API, keyless — hourly borrow rates for live monitoring</span></div>
+    <div><a href="https://governance.aave.com/t/rseth-incident-2026-04-18/24481">governance.aave.com/t/rseth-incident-2026-04-18/24481</a><span>Primary record of the 18 April 2026 incident and the market freezes</span></div>
+    <div><a href="https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580">governance.aave.com/t/rseth-incident-report-april-20-2026/24580</a><span>Incident report — block number, amount released, bad-debt scenarios</span></div>
+    <div><a href="https://governance.aave.com/t/direct-to-aip-closing-the-weth-deficit-on-aave-v3-ethereum-core/26798">governance.aave.com/t/direct-to-aip-closing-the-weth-deficit…/26798</a><span>Governance record of the deficit being closed</span></div>
+  </div>
+  <p class="note">Each stored row carries the URL, timestamp and checksum of the request that produced it, in the database's fetch log.</p>
+</section>
+
+<footer>
+  <div class="rail">
+    <p>Backtest 2022-07-06 to 2025-12-31 · holdout 2026-01-01 to 2026-12-19 · 189 pools · label version <code>70e75a42</code> · model <code>a7f6f36c</code>.</p>
+  </div>
+</footer>
+
+</div>
