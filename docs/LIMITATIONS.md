@@ -47,3 +47,18 @@ and per-cluster.
 judgement calls. Episode counts across a 0.97-0.99 x 0.05-0.15 grid range from
 37 to 92, degrading smoothly with no cliff at the chosen setting. A robustness
 table reports headline metrics under the flat-98% label as well.
+
+## 9. The dated-incident test was dropped, not used
+The plan was to tag an episode as a shock if a dated incident from
+`api.llama.fi/hacks` landed nearby. Measured against training days, an incident
+of >= $10M falls within 2 days of **17.7% of all days** — it fires on one day in
+six regardless of whether anything is wrong. Restricting to the pool's own chain
+does not help, because almost every large hack lists Ethereum among its chains,
+so a Curve exploit and a centralised-exchange breach look identical to the
+filter. Incidents are therefore recorded as an annotation beside each onset and
+play no part in classification.
+
+## 10. Precision is very low, and that is the real result
+Catching events at these horizons costs roughly 250 flagged pool-days per event
+caught. This is a watchlist that narrows attention, not an alarm that can be
+acted on directly. Any presentation implying otherwise would be dishonest.
