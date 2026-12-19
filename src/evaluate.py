@@ -82,6 +82,12 @@ def score_events(rows, examples, predict, horizon, clusters=None):
         window = [(day - timedelta(days=k)).strftime("%Y-%m-%d")
                   for k in range(1, horizon + 1)]
         keys = [(o["pool_id"], d) for d in window]
+        # window[k-1] is the day k days BEFORE the onset. The onset day itself
+        # is never in the window: a flag raised on the day the pool hits 100%
+        # is not a warning, so it cannot count as one.
+        lead = max((k for k in range(1, horizon + 1)
+                    if (o["pool_id"], window[k - 1]) in flagged), default=None)
+        o = {**o, "lead_days": lead}
         if not any(k in scoreable for k in keys):
             # No usable observation in the run-up: data gap, or the pool was
             # mid-episode. Not a fair miss, so reported separately.
@@ -91,7 +97,13 @@ def score_events(rows, examples, predict, horizon, clusters=None):
         else:
             missed.append(o)
 
+    leads = [c["lead_days"] for c in caught if c.get("lead_days")]
+    leads.sort()
     res = {
+        "lead_days": leads,
+        "lead_median": leads[len(leads) // 2] if leads else None,
+        "lead_max": max(leads) if leads else None,
+        "lead_counts": {k: leads.count(k) for k in sorted(set(leads))},
         "events": len(onsets),
         "caught": len(caught),
         "missed": len(missed),
