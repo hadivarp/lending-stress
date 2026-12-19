@@ -82,3 +82,14 @@ Fitted on training data, the logistic regression put a standardised coefficient
 of +2.82 on raw utilization and between -0.45 and +0.36 on everything else. It
 is, to three significant figures, B1 with extra steps. It ties B1 at every flag
 budget tested and beats it nowhere.
+
+## 13. Lead time is censored at the horizon
+Lead times are measured inside the 3-day warning window, so the maximum
+observable value is 3. A reported median of "3 days" means "at least 3 days",
+not "exactly 3". Measuring true lead would require widening the window, which
+would change the target definition and was not pre-registered.
+
+## 14. Two holdout onsets had no usable run-up data
+26 onsets occurred in the holdout but only 24 are scoreable: two had no
+scoreable observation in the three days before them (data gap, or the pool was
+mid-episode). They are excluded from recall rather than counted as misses.
