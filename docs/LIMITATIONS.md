@@ -93,3 +93,15 @@ would change the target definition and was not pre-registered.
 26 onsets occurred in the holdout but only 24 are scoreable: two had no
 scoreable observation in the three days before them (data gap, or the pool was
 mid-episode). They are excluded from recall rather than counted as misses.
+
+## 15. The headline degradation is not statistically resolvable either
+The backtest recall of 80.0% (12 of 15 events) and the holdout recall of 54.2%
+(13 of 24) differ by 25.8 points, but a Newcombe interval for that difference is
+**-5.1 to +48.9 points**, which includes zero. The same interval-overlap rule
+that makes the model-versus-baseline comparison a tie also prevents calling the
+drop proven.
+
+This is reported on the page rather than smoothed over. The conclusion it
+supports is not "performance fell by a quarter" but the stronger and simpler
+one: at 15 training events, the backtest never had the precision to support an
+"80%" claim at all.
