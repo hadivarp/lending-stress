@@ -1,8 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utilization Warning Backtest</title>
-<meta name="description" content="A one-line rule flagged 80% of lending-pool stress events in 2022-2025 and 54% in a sealed 2026 holdout. The 95% intervals overlap. 189 pools, public data only.">
-<link rel="canonical" href="https://hadivarp.github.io/lending-stress/">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lending-pool stress">
@@ -21,158 +22,16 @@
 <meta name="twitter:description" content="A one-line rule flagged 80% of lending-pool stress events in 2022-2025 and 54% in a sealed 2026 holdout. The 95% intervals overlap. 189 pools, public data only.">
 <meta name="twitter:image" content="https://hadivarp.github.io/lending-stress/og-image.png">
 <meta name="twitter:image:alt" content="Backtest 2022-2025 recall 80.0% with a 95% interval of 54.8 to 93.0, against holdout 2026 recall 54.2% with 35.1 to 72.1; the two intervals overlap between 54.8 and 72.1.">
+
+<meta name="description" content="A one-line rule flagged 80% of lending-pool stress events in 2022-2025 and 54% in a sealed 2026 holdout. The 95% intervals overlap. 189 pools, public data only.">
+<link rel="canonical" href="https://hadivarp.github.io/lending-stress/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap">
-<style>
-:root{
-  --ground:#FAFAFC; --panel:#FFFFFF; --faint:#F1F3F8;
-  --ink:#15171D; --muted:#636B7B; --rule:#E2E5EC;
-  --accent:#3D5A80; --ok:#2F7D6A; --warn:#A8700F; --crit:#A33A32;
-  --shadow:0 1px 2px rgba(21,23,29,.05);
-  --display:"Newsreader",Georgia,"Times New Roman",serif;
-  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ground:#101217; --panel:#181B22; --faint:#1C2029;
-    --ink:#E7E9EE; --muted:#929AAA; --rule:#272B35;
-    --accent:#8FA9CC; --ok:#5FB89F; --warn:#D7A44E; --crit:#D97069;
-    --shadow:0 1px 2px rgba(0,0,0,.3);
-  }
-}
-:root[data-theme="dark"]{
-  --ground:#101217; --panel:#181B22; --faint:#1C2029;
-  --ink:#E7E9EE; --muted:#929AAA; --rule:#272B35;
-  --accent:#8FA9CC; --ok:#5FB89F; --warn:#D7A44E; --crit:#D97069;
-  --shadow:0 1px 2px rgba(0,0,0,.3);
-}
-*{box-sizing:border-box}
-body{
-  margin:0; background:var(--ground); color:var(--ink);
-  font-family:var(--body); font-size:16px; line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1060px; margin:0 auto; padding-inline:24px; padding-block:0 96px}
-.rail{max-width:68ch}
-h1,h2,h3{font-family:var(--display); font-weight:500; text-wrap:balance; margin:0}
-h1{font-size:clamp(2.1rem,5.2vw,3.4rem); line-height:1.08; letter-spacing:-.02em}
-h2{font-size:clamp(1.45rem,3vw,1.9rem); line-height:1.2; letter-spacing:-.01em}
-h3{font-size:1.1rem; line-height:1.3}
-p{margin:0 0 1em}
-a{color:inherit}
-.eyebrow{
-  font-family:var(--mono); font-size:.7rem; font-weight:500;
-  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
-  margin:0 0 .75rem;
-}
-section{padding-block:clamp(40px,6vw,68px); border-top:1px solid var(--rule)}
-section:first-of-type{border-top:0}
-
-/* masthead */
-.mast{padding-block:clamp(48px,8vw,88px) clamp(32px,5vw,48px)}
-.mast .kicker{
-  font-family:var(--mono); font-size:.72rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--accent); margin:0 0 1.25rem;
-}
-.lede{font-size:clamp(1.05rem,2.1vw,1.2rem); color:var(--muted); margin-top:1.1rem; max-width:62ch}
-.byline{
-  font-family:var(--mono); font-size:.76rem; color:var(--muted);
-  margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:.4rem 1.25rem;
-}
-
-/* the gap */
-.gap{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:1px; background:var(--rule); border:1px solid var(--rule);
-  border-radius:3px; overflow:hidden; margin-top:2rem;
-}
-.gap>div{background:var(--panel); padding:1.5rem 1.4rem}
-.gap .n{
-  font-family:var(--mono); font-size:clamp(2rem,5vw,2.9rem); font-weight:500;
-  line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
-  display:block; margin-bottom:.5rem;
-}
-.gap .in{color:var(--muted)}
-.gap .out{color:var(--crit)}
-.gap .lab{font-family:var(--mono); font-size:.72rem; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.15rem}
-.gap .sub{font-size:.85rem; color:var(--muted); line-height:1.45}
-
-/* sourced numbers */
-.s{
-  text-decoration:none; border-bottom:1px dotted var(--accent);
-  color:inherit; white-space:nowrap;
-}
-.s:hover,.s:focus-visible{border-bottom-style:solid; color:var(--accent)}
-a:focus-visible,.s:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
-
-/* tables */
-.tw{overflow-x:auto; margin:1.75rem 0 .75rem; border:1px solid var(--rule); border-radius:3px}
-table{border-collapse:collapse; width:100%; min-width:600px; background:var(--panel); font-size:.875rem}
-caption{text-align:left; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--muted); padding:.9rem 1rem .5rem}
-th,td{padding:.58rem 1rem; text-align:right; border-top:1px solid var(--rule)}
-th:first-child,td:first-child{text-align:left}
-thead th{
-  font-family:var(--mono); font-size:.7rem; font-weight:500; letter-spacing:.07em;
-  text-transform:uppercase; color:var(--muted); border-top:1px solid var(--rule);
-  background:var(--faint);
-}
-tbody td{font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:.84rem}
-tbody td:first-child{font-family:var(--body); font-size:.875rem}
-tr.hi td{background:var(--faint); font-weight:600}
-.ci{color:var(--muted); font-size:.78rem}
-.note{font-size:.84rem; color:var(--muted); margin:.4rem 0 0}
-
-/* chart */
-figure{margin:1.75rem 0 0}
-.chart{
-  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
-  padding:1rem .5rem .5rem; overflow-x:auto;
-}
-.chart svg{display:block; min-width:640px; width:100%; height:auto}
-figcaption{font-size:.84rem; color:var(--muted); margin-top:.7rem; max-width:68ch}
-
-/* callout */
-.callout{
-  border-left:2px solid var(--accent); background:var(--panel);
-  padding:1.1rem 1.3rem; margin:1.75rem 0; border-radius:0 3px 3px 0;
-}
-.callout p:last-child{margin-bottom:0}
-.callout .eyebrow{color:var(--accent)}
-
-/* limitation list */
-.lims{list-style:none; padding:0; margin:1.5rem 0 0; display:grid; gap:1px;
-  background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
-.lims li{background:var(--panel); padding:1.05rem 1.3rem}
-.lims b{display:block; font-weight:600; margin-bottom:.15rem}
-.lims span{font-size:.9rem; color:var(--muted)}
-
-/* code */
-pre{
-  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
-  padding:1rem 1.2rem; overflow-x:auto; margin:1.25rem 0;
-  font-family:var(--mono); font-size:.82rem; line-height:1.65;
-}
-code{font-family:var(--mono); font-size:.88em}
-pre .c{color:var(--muted)}
-
-/* source list */
-.srcs{display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule);
-  border-radius:3px; overflow:hidden; margin-top:1.5rem}
-.srcs>div{background:var(--panel); padding:.9rem 1.2rem; display:grid;
-  grid-template-columns:minmax(0,1fr); gap:.15rem}
-.srcs a{font-family:var(--mono); font-size:.78rem; word-break:break-all; color:var(--accent)}
-.srcs span{font-size:.85rem; color:var(--muted)}
-.tag{
-  display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:500;
-  letter-spacing:.07em; text-transform:uppercase; padding:.12rem .45rem;
-  border-radius:2px; border:1px solid currentColor; vertical-align:.08em;
-}
-.tag.ok{color:var(--ok)} .tag.no{color:var(--crit)} .tag.mid{color:var(--warn)}
-footer{border-top:1px solid var(--rule); padding-block:2rem; font-size:.84rem; color:var(--muted)}
-@media (max-width:560px){ .gap>div{padding:1.2rem 1.1rem} }
-</style>
+<link rel="stylesheet" href="assets/results.css">
+</head>
+<body>
 
 <div class="wrap">
 
@@ -393,3 +252,6 @@ make reproduce
 </footer>
 
 </div>
+
+</body>
+</html>
